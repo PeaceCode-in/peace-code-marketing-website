@@ -1021,12 +1021,28 @@ function Collaboration() {
       </h3>
 
       {/* Logos Row */}
-      <div className="flex flex-wrap items-center justify-center max-w-5xl w-full relative z-10">
-        <img
-          src="/assets/dtu.svg"
-          alt="DTU"
-          className="h-12 md:h-14 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
-        />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 md:gap-14 items-center justify-items-center max-w-3xl w-full relative z-10">
+        {[
+          {
+            src: "/assets/collab-iimt.webp",
+            alt: "Center for Innovation, Incubation & Entrepreneurship, IIMT University Meerut",
+          },
+          {
+            src: "/assets/collab-dtu.webp",
+            alt: "Delhi Technological University — DTU Innovation and Incubation Foundation",
+          },
+          {
+            src: "/assets/collab-jpif-acic.webp",
+            alt: "Jnana Prabodhini Innovation Foundation | Atal Community Innovation Center",
+          },
+        ].map((logo) => (
+          <img
+            key={logo.src}
+            src={logo.src}
+            alt={logo.alt}
+            className="w-40 md:w-44 h-12 md:h-14 object-contain opacity-90 hover:opacity-100 transition-opacity duration-300"
+          />
+        ))}
       </div>
     </section>
   );
@@ -1129,6 +1145,9 @@ const moodData = [
     label: "Overwhelmed",
     question: "Too much noise?",
     color: "rgba(255, 150, 150, 0.15)", // Very soft, transparent red
+    hoverBg: "rgba(226, 189, 189, 0.45)", // Very soft, dull dusty rose
+    hoverBorder: "rgba(196, 155, 155, 0.65)",
+    hoverIcon: "#946565",
     heading: "It's okay to feel overwhelmed.",
     subheading: "Everything feels like too much right now. Let's just take the next tiny step.",
     cards: [
@@ -1142,6 +1161,9 @@ const moodData = [
     label: "Exhausted",
     question: "Running on empty?",
     color: "rgba(150, 200, 255, 0.15)", // Soft blue
+    hoverBg: "rgba(186, 206, 226, 0.45)", // Very soft, dull slate blue
+    hoverBorder: "rgba(148, 172, 198, 0.65)",
+    hoverIcon: "#5D7792",
     heading: "Running on empty.",
     subheading: "You've been pushing too hard. It's time to let yourself rest.",
     cards: [
@@ -1155,6 +1177,9 @@ const moodData = [
     label: "Numb",
     question: "Feeling disconnected?",
     color: "rgba(220, 180, 255, 0.15)", // Soft purple
+    hoverBg: "rgba(208, 196, 224, 0.45)", // Very soft, dull dusty lavender
+    hoverBorder: "rgba(173, 159, 194, 0.65)",
+    hoverIcon: "#76698D",
     heading: "Just... existing.",
     subheading: "Feeling disconnected or unmotivated. Let's find a tiny spark.",
     cards: [
@@ -1168,6 +1193,9 @@ const moodData = [
     label: "Okay",
     question: "Just floating by?",
     color: "rgba(180, 230, 180, 0.15)", // Soft green
+    hoverBg: "rgba(188, 214, 194, 0.45)", // Very soft, dull dusty sage
+    hoverBorder: "rgba(151, 182, 158, 0.65)",
+    hoverIcon: "#5A7C62",
     heading: "Doing alright.",
     subheading: "You're managing. Let's keep the balance.",
     cards: [
@@ -1181,6 +1209,9 @@ const moodData = [
     label: "Good",
     question: "Catching rays?",
     color: "rgba(255, 215, 140, 0.15)", // Soft gold
+    hoverBg: "rgba(228, 212, 178, 0.45)", // Very soft, dull warm sand
+    hoverBorder: "rgba(194, 175, 136, 0.65)",
+    hoverIcon: "#8B7548",
     heading: "Riding the wave.",
     subheading: "You've got this. Let's capture this energy.",
     cards: [
@@ -1192,9 +1223,9 @@ const moodData = [
 ];
 
 function MoodGate() {
-  const [activeMood, setActiveMood] = useState<number | null>(null);
+  const [activeMood, setActiveMood] = useState<number>(4);
   const [hoveredMood, setHoveredMood] = useState<number | null>(null);
-  const current = activeMood !== null ? moodData[activeMood] : null;
+  const current = moodData[activeMood];
 
   return (
     <section id="mood" aria-label="Interactive mood check-in for students" className="relative py-28 md:py-36 px-6 md:px-10 overflow-hidden transition-colors duration-1000">
@@ -1266,13 +1297,26 @@ function MoodGate() {
                   animate={{
                     scale: isActive ? 1.05 : 1,
                     y: isActive ? -4 : 0,
-                    backgroundColor: isActive ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.4)"
+                    backgroundColor: isHovered
+                      ? m.hoverBg
+                      : isActive
+                        ? "rgba(255,255,255,1)"
+                        : "rgba(255,255,255,0.4)",
+                    borderColor: isHovered
+                      ? m.hoverBorder
+                      : isActive
+                        ? "#8B98C6"
+                        : "rgba(226,232,240,0.6)",
                   }}
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  className={`flex items-center gap-3 px-6 py-3 rounded-full backdrop-blur-md shadow-sm border ${isActive ? 'border-[#8B98C6] shadow-md shadow-[#8B98C6]/10' : 'border-slate-200/60'} transition-all duration-300`}
+                  className={`flex items-center gap-3 px-6 py-3 rounded-full backdrop-blur-md shadow-sm border ${isActive ? 'shadow-md shadow-[#8B98C6]/10' : ''} transition-shadow duration-300`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-[#6B7CBB]' : 'text-slate-400'} transition-colors duration-300`} strokeWidth={isActive ? 2 : 1.5} />
-                  <span className={`text-[15px] font-serif tracking-wide ${isActive ? 'text-slate-900 font-medium' : 'text-slate-500 font-light'} transition-colors duration-300`}>
+                  <Icon
+                    className={`w-4 h-4 ${isActive && !isHovered ? 'text-[#6B7CBB]' : 'text-slate-400'} transition-colors duration-300`}
+                    style={isHovered ? { color: m.hoverIcon } : undefined}
+                    strokeWidth={isActive ? 2 : 1.5}
+                  />
+                  <span className={`text-[15px] font-serif tracking-wide ${isActive ? 'text-slate-900 font-medium' : isHovered ? 'text-slate-700 font-light' : 'text-slate-500 font-light'} transition-colors duration-300`}>
                     {m.label}
                   </span>
                 </motion.button>
@@ -1726,7 +1770,6 @@ function WhatStudentsCarry() {
           src="/cloud-bg-3.svg"
           alt=""
           className="w-full h-auto"
-          style={{ transform: "scaleX(-1)" }}
         />
       </motion.div>
 
@@ -2481,7 +2524,7 @@ export function Footer() {
           </div>
           <p
             className="max-w-4xl text-center mt-6 mx-auto leading-relaxed"
-            style={{ fontSize: 11, color: "#64748B", fontWeight: 500 }}
+            style={{ fontSize: 11, color: "#475569", fontWeight: 500 }}
           >
             Disclaimer: Peace Code provides digital self-help resources and access to licensed
             professionals. We are not equipped for severe psychiatric crises. If you or someone you
@@ -2644,21 +2687,21 @@ function useDecorScroll() {
 
 function ForPsychologistsCTA() {
   return (
-    <section className="py-24 px-6 md:px-10 bg-slate-50 border-t border-slate-100">
+    <section className="pt-32 md:pt-36 pb-16 px-6 md:px-10 bg-transparent">
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="font-serif text-3xl md:text-4xl text-slate-900 font-light mb-6">Are you a psychologist?</h2>
-        <p className="text-slate-600 text-[15px] md:text-base leading-relaxed mb-10 max-w-2xl mx-auto">
+        <p className="text-slate-700 text-[15px] md:text-base leading-relaxed mb-10 max-w-2xl mx-auto">
           We built a dedicated clinical platform for verified psychologists — bookings, notes, assessments, telehealth, and billing in one place. Purpose-built for practice, not repurposed from generic tools.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
           <a href="https://psychologist.peacecode.in" target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide transition-all bg-slate-900 text-white hover:bg-slate-800 shadow-sm w-full sm:w-auto justify-center">
             Explore PeaceCode for Psychologists
           </a>
-          <a href="https://psychologist.peacecode.in/auth" target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide transition-all bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 shadow-sm w-full sm:w-auto justify-center">
+          <a href="https://psychologist.peacecode.in/auth" target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide transition-all bg-white/90 text-slate-900 border border-white/80 hover:bg-white shadow-sm w-full sm:w-auto justify-center">
             Sign in to your dashboard
           </a>
         </div>
-        <p className="text-[11px] text-slate-500 uppercase tracking-widest font-semibold">
+        <p className="text-[11px] text-slate-700/80 uppercase tracking-widest font-semibold">
           Used by clinicians across India · DPDP-compliant · HIPAA-aligned
         </p>
       </div>
@@ -2937,25 +2980,24 @@ export default function Index() {
         <Blog />
       </Block>
 
-      {/* BLOCK 5 — ClosingCTA + Footer combined background */}
-      <div className="relative w-full overflow-x-clip overflow-y-visible" style={{ backgroundColor: "#FFFFFF" }}>
-        {/* Background Image Layer covering BOTH, fading softly from white at the top */}
+      {/* BLOCK 5 — ForPsychologistsCTA + ClosingCTA + Footer unified background */}
+      <div className="relative w-full overflow-x-clip overflow-y-visible" style={{ backgroundColor: "#B0C0D3" }}>
+        {/* Seamless wavy transition from Block 4 (#FFFFFF) with no visible seam */}
         <div
-          className="absolute inset-0 z-0 pointer-events-none"
-          style={{
-            // Fade the image out perfectly at the top so it seamlessly blends with the white background
-            maskImage: "linear-gradient(to bottom, transparent 0%, black 250px)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 250px)"
-          }}
+          aria-hidden
+          className="pointer-events-none absolute -top-px left-0 right-0 w-full z-20"
+          style={{ height: 96 }}
         >
-          <div
-            className="w-full h-full relative"
-            style={{
-              transform: "rotate(180deg)",
-            }}
-          >
-            <Image src="/section3-bg.webp" alt="Background" fill className="object-cover object-center z-0 pointer-events-none" />
-          </div>
+          <svg viewBox="0 0 1440 96" preserveAspectRatio="none" className="w-full h-full block">
+            <path
+              d="M0,0 L0,54 C140,88 260,34 400,54 C540,74 660,26 820,48 C980,70 1120,24 1280,50 C1360,62 1410,48 1440,42 L1440,0 Z"
+              fill="rgba(255, 255, 255, 0.3)"
+            />
+            <path
+              d="M0,0 L0,40 C120,76 240,22 380,44 C520,66 640,18 800,40 C960,62 1100,16 1260,42 C1350,56 1410,40 1440,34 L1440,0 Z"
+              fill="#FFFFFF"
+            />
+          </svg>
         </div>
 
         <div className="relative z-10">

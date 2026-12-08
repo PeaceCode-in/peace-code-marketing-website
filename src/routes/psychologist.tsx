@@ -581,7 +581,7 @@ export default function PsychologistRoute() {
             ═══════════════════════════════════════════════════ */}
         <section className="relative py-24 md:py-48 flex flex-col items-center">
 
-          {/* Ambient Cloud */}
+          {/* Ambient Branch */}
           <motion.img
             src="/cloud-bg-3.svg"
             alt=""
@@ -589,7 +589,7 @@ export default function PsychologistRoute() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 1.5, ease: "easeOut" }}
-            className="absolute top-[5%] left-[-20%] md:left-[-10%] w-[50vw] max-w-[500px] pointer-events-none z-0 mix-blend-multiply opacity-80"
+            className="absolute top-6 md:top-[6%] left-[calc(50%-50vw-45px)] md:left-[calc(50%-50vw-65px)] w-[180px] sm:w-[230px] md:w-[26vw] max-w-[340px] pointer-events-none z-0 mix-blend-multiply opacity-80"
           />
 
           <motion.div {...fadeUp} className="max-w-2xl text-center mb-24 md:mb-32 relative z-10">
